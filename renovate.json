@@ -1,12 +1,18 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
-  "assignees": ["tobydoescode"],
+  "extends": [
+    "config:recommended"
+  ],
+  "assignees": [
+    "tobydoescode"
+  ],
   "customManagers": [
     {
       "customType": "regex",
       "description": "Track requires-python, which no built-in manager updates, so it moves with .python-version instead of silently drifting behind it",
-      "managerFilePatterns": ["/^pyproject\\.toml$/"],
+      "managerFilePatterns": [
+        "/^pyproject\\.toml$/"
+      ],
       "matchStrings": [
         "requires-python\\s*=\\s*\"[^\"]*?(?<currentValue>\\d+\\.\\d+)\""
       ],
@@ -17,22 +23,31 @@
   ],
   "packageRules": [
     {
-      "matchDepNames": ["python"],
-      "description": "One PR for every Python pin, so they cannot move independently",
+      "matchDepNames": [
+        "python"
+      ],
+      "description": "One PR for every Python pin, so they cannot move independently Cap below 3.15 until pydantic-core ships cp315 wheels (PyO3 caps at 3.14).",
       "groupName": "python",
-      "separateMinorPatch": false
+      "separateMinorPatch": false,
+      "allowedVersions": "<3.15"
     },
     {
-      "matchUpdateTypes": ["patch"],
+      "matchUpdateTypes": [
+        "patch"
+      ],
       "automerge": true
     },
     {
-      "matchUpdateTypes": ["minor"],
+      "matchUpdateTypes": [
+        "minor"
+      ],
       "automerge": false,
       "minimumReleaseAge": "7 days"
     },
     {
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "automerge": false,
       "minimumReleaseAge": "30 days"
     }
