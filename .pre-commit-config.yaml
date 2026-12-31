@@ -6,7 +6,7 @@ repos:
         args: ['--maxkb=500']
         exclude: '^uv\.lock$'
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.10
+    rev: v0.17.8
     hooks:
       - id: ruff-check
         args: [--fix]
