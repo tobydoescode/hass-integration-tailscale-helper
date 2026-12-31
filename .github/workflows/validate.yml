@@ -11,7 +11,7 @@ permissions:
 jobs:
   # The HACS and hassfest checks live in the shared workflow.
   validate:
-    uses: tobydoescode/pipeline-config/.github/workflows/hass-integration-validate.yml@v0.1.0
+    uses: tobydoescode/pipeline-config/.github/workflows/hass-integration-validate.yml@v0.2.0
     with:
       # The brands check queries home-assistant/brands over the network, so it
       # fails until the domain is registered there -- a separate PR on the HA

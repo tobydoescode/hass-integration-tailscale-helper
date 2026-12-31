@@ -1352,7 +1352,7 @@ wheels = [
 
 [[package]]
 name = "ha-tailscale-helper-integration"
-version = "0.1.0"
+version = "0.0.0"
 source = { virtual = "." }
 
 [package.optional-dependencies]

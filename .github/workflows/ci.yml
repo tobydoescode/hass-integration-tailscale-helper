@@ -18,6 +18,19 @@ jobs:
       # For the shared workflow's relock job, which pushes the refreshed lockfile to
       # Renovate's branch. Its test job stays read-only.
       contents: write
-    uses: tobydoescode/pipeline-config/.github/workflows/hass-integration-ci.yml@v0.1.0
+    uses: tobydoescode/pipeline-config/.github/workflows/hass-integration-ci.yml@v0.2.0
     with:
       domain: tailscale_helper
+
+  # On main, once the checks pass: tag a release from the commit messages and write its
+  # version into manifest.json. The steps live in the shared workflow.
+  release:
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    concurrency: release
+    permissions:
+      # To push the version commit and to create the tag and the GitHub release.
+      contents: write
+    uses: tobydoescode/pipeline-config/.github/workflows/semantic-release.yml@v0.2.0
+    with:
+      version-files: custom_components/tailscale_helper/manifest.json

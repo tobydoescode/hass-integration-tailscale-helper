@@ -1,6 +1,8 @@
 [project]
 name = "ha-tailscale-helper-integration"
-version = "0.1.0"
+# A placeholder: this is not a published package. The integration's version is in
+# custom_components/tailscale_helper/manifest.json, written by the release job.
+version = "0.0.0"
 description = "Home Assistant custom integration adding connectivity sensors to Tailscale devices"
 requires-python = ">=3.14"
 dependencies = []

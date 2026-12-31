@@ -186,3 +186,7 @@ merges.** A local logo does not satisfy the check.
 Python is pinned to **3.13** everywhere — `.python-version`, `requires-python`, the
 ruff `target-version`, and the CI `setup-python` step. Home Assistant 2026.x
 declares `requires-python >= 3.13.2` and its Docker image runs 3.13.
+
+## Versioning
+
+Do not edit a version by hand. On every push to `main`, once CI passes, the `release` job in the CI workflow runs the shared semantic-release workflow from [tobydoescode/pipeline-config](https://github.com/tobydoescode/pipeline-config). It reads the Conventional Commit messages since the last tag (`fix:` patch, `feat:` minor, `!` or `BREAKING CHANGE:` major, anything else no release), writes the new version into `custom_components/tailscale_helper/manifest.json`, commits that as `chore(release): x.y.z [skip ci]`, and tags the commit `vx.y.z` with a GitHub release. So `main` gains a commit after each release: pull before working. The `version` in `pyproject.toml` is a fixed `0.0.0` placeholder, because this is not a published Python package.
