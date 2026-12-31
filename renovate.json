@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>tobydoescode/renovate-config//presets/default#v0.2.0",
-    "github>tobydoescode/renovate-config//presets/python#v0.2.0"
+    "github>tobydoescode/renovate-config//presets/default#v0.3.1",
+    "github>tobydoescode/renovate-config//presets/python#v0.3.1"
   ]
 }
