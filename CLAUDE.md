@@ -174,11 +174,13 @@ GitHub Actions workflow (`.github/workflows/ci.yml`) runs on push to main and on
 3. Pytest with coverage reporting
 4. Coverage summary in GitHub step summary
 
+The steps are not in this repository: both workflow files call shared workflows in [tobydoescode/pipeline-config](https://github.com/tobydoescode/pipeline-config), pinned to a release. Change a step there, not here.
+
 `.github/workflows/validate.yml` runs HACS validation and hassfest. It passes
-`ignore: brands` to the HACS action, because that check queries the
+`hacs-ignore: brands` to the shared workflow, which hands it to the HACS action, because that check queries the
 `home-assistant/brands` repo over the network and fails until the domain is
 registered there — a separate PR on the HA team's review queue. Artwork is ready in
-`custom_components/tailscale_helper/brand/`; **drop the `ignore` once a brands PR
+`custom_components/tailscale_helper/brand/`; **drop the `hacs-ignore` once a brands PR
 merges.** A local logo does not satisfy the check.
 
 Python is pinned to **3.13** everywhere — `.python-version`, `requires-python`, the

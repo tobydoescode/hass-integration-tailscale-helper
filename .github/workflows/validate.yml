@@ -1,22 +1,20 @@
 name: HACS Validation
+
 on:
   push:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
+  # The HACS and hassfest checks live in the shared workflow.
   validate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: HACS validation
-        uses: hacs/action@main
-        with:
-          category: integration
-          # The brands check queries home-assistant/brands over the network, so
-          # it fails until the domain is registered there -- a separate PR on
-          # the HA team's review queue. Artwork ready in
-          # custom_components/tailscale_helper/brand/; drop this once it merges.
-          ignore: brands
-      - name: Hassfest validation
-        uses: home-assistant/actions/hassfest@master
+    uses: tobydoescode/pipeline-config/.github/workflows/hass-integration-validate.yml@v0.1.0
+    with:
+      # The brands check queries home-assistant/brands over the network, so it
+      # fails until the domain is registered there -- a separate PR on the HA
+      # team's review queue. Artwork ready in
+      # custom_components/tailscale_helper/brand/; drop this once it merges.
+      hacs-ignore: brands
